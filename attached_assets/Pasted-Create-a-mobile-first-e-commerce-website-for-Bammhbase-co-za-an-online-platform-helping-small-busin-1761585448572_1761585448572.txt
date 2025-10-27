@@ -1,0 +1,107 @@
+Create a mobile-first e-commerce website for Bammhbase.co.za, an online platform helping small businesses sell electronics and clothing in South Africa, similar to a scaled-down version of Takealot.
+
+Business Info:
+
+Owner: Kamogelo Seema
+
+Contacts: 072 966 2236 / 060 894 3214
+
+Website: Bammhbase.co.za
+
+Focus: Small business sellers, local brands, electronics & clothing
+
+Website Requirements (follow as strict template):
+
+Mobile & Speed:
+
+Mobile-first design for all screens.
+
+Lazy load all media.
+
+WebP images ≤150kb.
+
+Page load <1.5s. Minify CSS/JS.
+
+Accessibility (WCAG 2.1):
+
+Text contrast compliant (black/yellow).
+
+Alt text for all images.
+
+Keyboard navigation and readable text.
+
+Clear labels for forms/buttons.
+
+Structure & Navigation:
+
+Logical hierarchy: Homepage → Products → About → Contact → Legal pages.
+
+Clean URLs, canonical tags, favicon, consistent branding/logo.
+
+Structured Data (JSON-LD Schema):
+
+Organization, Website + SearchAction, BreadcrumbList: site-wide.
+
+Product: all products (offers, price, availability).
+
+LocalBusiness: include phone, address, opening hours, areaServed.
+
+Optional: FAQPage, VideoObject, ImageObject, BlogPosting if applicable.
+
+SEO & Keyword Optimization:
+
+H1 per page with primary keyword, H2/H3 with secondary keywords.
+
+Meta Title ≤60 chars, Description ≤160 chars.
+
+Body copy: ≥300 words per product. Keyword density 1–2%.
+
+Alt text and filenames keyword-rich.
+
+URLs: short, clear, keyword-based.
+
+Localized SEO: areaServed = South Africa + Province + City + Suburb.
+
+Embed Google Maps on Contact page.
+
+Content & Conversion:
+
+Product pages: title = keyword, structured schema, stock/price/delivery, clear Add-to-Cart/Buy Now CTA.
+
+Include proof elements: images, testimonials, ratings.
+
+FAQ section if applicable.
+
+Internal linking to related products/services.
+
+Performance & Indexing:
+
+Core Web Vitals: LCP <2.5s, CLS <0.1, FID <100ms.
+
+Sitemap auto-generated and submitted. Robots.txt configured.
+
+HTTPS SSL enforced. Cache & CDN active.
+
+Analytics & Tracking:
+
+Google Analytics 4 (GA4) and Google Tag Manager (GTM) installed.
+
+Conversion tracking: Contact forms, WhatsApp clicks, Add-to-Cart/Checkout events.
+
+Visual Identity & Brand Consistency:
+
+Logo with alt text: “Bammhbase.co.za Logo.”
+
+Consistent fonts, colors, CTA styles.
+
+Clean, readable, professional design.
+
+Deliverables:
+
+Fully responsive e-commerce website.
+
+All structured data integrated.
+
+Optimized for speed, accessibility, and local SEO.
+
+Ready for small business product uploads.
