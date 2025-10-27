@@ -11,6 +11,20 @@ Bammhbase.co.za is a mobile-first e-commerce marketplace designed for South Afri
 
 ## Recent Changes
 
+**October 27, 2025 (Latest)** - User Authentication System
+- ✅ Database Migration: Fully migrated from in-memory (MemStorage) to PostgreSQL with DBStorage class
+- ✅ Users table created with role-based schema (customer/seller/admin), email, password (bcrypt hashed), name, phone, address
+- ✅ Session management: PostgreSQL session store using standard pg Pool (fixed Neon incompatibility)
+- ✅ Passport.js authentication: Local strategy with bcrypt password hashing
+- ✅ Authentication API routes: POST /api/auth/register, POST /api/auth/login, POST /api/auth/logout, GET /api/auth/me
+- ✅ Protected routes middleware (requireAuth, requireRole) ready for role-based access control
+- ✅ Frontend Login page (/login) with email/password validation
+- ✅ Frontend Register page (/register) with name, email, password, role selection
+- ✅ useAuth custom hook for managing authentication state
+- ✅ Header component updated: Shows login/register buttons when unauthenticated, user dropdown menu when authenticated
+- ✅ End-to-end authentication tests passing: registration, login, logout, session persistence
+- 📦 Database seeded with 6 initial products (3 electronics, 3 clothing items)
+
 **October 27, 2025** - Complete E-commerce Platform Implementation
 - ✅ Full schema definition for products, categories, contacts in `shared/schema.ts`
 - ✅ Complete frontend built: Header, Footer (with Lekker Network Level 1 Verified Badge), Hero carousel, Product listing, Product detail pages, Contact form with Google Maps, Cart, About, Terms, Privacy pages
@@ -21,7 +35,6 @@ Bammhbase.co.za is a mobile-first e-commerce marketplace designed for South Afri
 - ✅ Fixed Add to Cart functionality - now shows success toast notification
 - ✅ Footer with 5-column grid layout and Lekker Network Level 1 Verified Badge linking to https://lekker.network/the-lekker-network-verified
 - ✅ Mobile-first responsive design with yellow/black brand colors, Inter/Poppins typography
-- ✅ All end-to-end tests passing - website fully functional and ready for deployment
 
 ## User Preferences
 
