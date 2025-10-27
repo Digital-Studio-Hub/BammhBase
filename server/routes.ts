@@ -81,19 +81,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
         </div>
       `;
 
-      await fetch(`${req.protocol}://${req.get('host')}/api/send-mail`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          to: 'raymond@digitalstudiohub.com',
-          toName: 'Bammhbase Admin',
-          subject: `New Contact Form: ${validatedData.subject}`,
-          htmlBody: emailHtml,
-        }),
-      });
-
       const confirmationHtml = `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
           <div style="background: linear-gradient(135deg, #EAB308 0%, #CA8A04 100%); padding: 30px; text-align: center;">
@@ -118,7 +105,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
         </div>
       `;
 
-      await fetch(`${req.protocol}://${req.get('host')}/api/send-mail`, {
+      fetch(`${req.protocol}://${req.get('host')}/api/send-mail`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          to: 'raymond@digitalstudiohub.com',
+          toName: 'Bammhbase Admin',
+          subject: `New Contact Form: ${validatedData.subject}`,
+          htmlBody: emailHtml,
+        }),
+      }).catch(err => console.error("Failed to send admin notification email:", err));
+
+      fetch(`${req.protocol}://${req.get('host')}/api/send-mail`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -129,7 +129,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           subject: 'Thank you for contacting Bammhbase.co.za',
           htmlBody: confirmationHtml,
         }),
-      });
+      }).catch(err => console.error("Failed to send confirmation email:", err));
       
       res.json(submission);
     } catch (error) {

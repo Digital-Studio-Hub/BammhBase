@@ -9,12 +9,14 @@ import { SiWhatsapp } from "react-icons/si";
 import type { Product } from "@shared/schema";
 import { useState } from "react";
 import { trackEvent } from "@/lib/analytics";
+import { useToast } from "@/hooks/use-toast";
 
 export default function ProductDetail() {
   const [, params] = useRoute("/product/:id");
   const productId = params?.id;
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [quantity, setQuantity] = useState(1);
+  const { toast } = useToast();
 
   const { data: product, isLoading } = useQuery<Product>({
     queryKey: [`/api/products/${productId}`],
@@ -23,6 +25,10 @@ export default function ProductDetail() {
 
   const handleAddToCart = () => {
     trackEvent('add_to_cart', 'ecommerce', product?.title, product?.price);
+    toast({
+      title: "Added to cart!",
+      description: `${quantity} x ${product?.title}`,
+    });
   };
 
   const handleWhatsAppSeller = () => {

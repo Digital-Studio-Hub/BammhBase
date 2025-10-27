@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { SiWhatsapp, SiFacebook, SiInstagram, SiTwitter } from "react-icons/si";
+import { SiWhatsapp, SiFacebook, SiInstagram, SiX } from "react-icons/si";
 import { Mail, Phone, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -129,7 +129,7 @@ export function Footer() {
                 <SiInstagram className="w-5 h-5" />
               </Button>
               <Button variant="ghost" size="icon" className="hover-elevate" data-testid="button-twitter">
-                <SiTwitter className="w-5 h-5" />
+                <SiX className="w-5 h-5" />
               </Button>
               <Button variant="ghost" size="icon" className="hover-elevate" onClick={() => window.open('https://wa.me/27729662236', '_blank')} data-testid="button-whatsapp-footer">
                 <SiWhatsapp className="w-5 h-5" />
