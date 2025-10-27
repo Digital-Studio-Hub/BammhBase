@@ -1,8 +1,11 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertContactSchema, emailRequestSchema } from "@shared/schema";
+import { insertContactSchema, emailRequestSchema, insertUserSchema, type User } from "@shared/schema";
 import { SendMailClient } from "zeptomail";
+import bcrypt from "bcryptjs";
+import passport from "./auth";
+import { requireAuth, requireRole } from "./auth";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   app.get("/api/products", async (req, res) => {
@@ -38,6 +41,85 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.error("Error fetching product:", error);
       res.status(500).json({ error: "Failed to fetch product" });
     }
+  });
+
+  // Authentication routes
+  app.post("/api/auth/register", async (req, res) => {
+    try {
+      const validatedData = insertUserSchema.parse(req.body);
+      
+      const existingUser = await storage.getUserByEmail(validatedData.email);
+      if (existingUser) {
+        return res.status(400).json({ message: "Email already registered" });
+      }
+
+      const hashedPassword = await bcrypt.hash(validatedData.password, 10);
+      
+      const user = await storage.createUser({
+        ...validatedData,
+        password: hashedPassword,
+      });
+
+      req.login(user, (err) => {
+        if (err) {
+          console.error("Error logging in after registration:", err);
+          return res.status(500).json({ message: "Registration successful but login failed" });
+        }
+        
+        const { password: _, ...userWithoutPassword } = user;
+        res.status(201).json({
+          message: "Registration successful",
+          user: userWithoutPassword,
+        });
+      });
+    } catch (error: any) {
+      console.error("Registration error:", error);
+      if (error.name === "ZodError") {
+        return res.status(400).json({ message: "Invalid input data", errors: error.errors });
+      }
+      res.status(500).json({ message: "Registration failed" });
+    }
+  });
+
+  app.post("/api/auth/login", (req, res, next) => {
+    passport.authenticate("local", (err: any, user: Express.User | false, info: any) => {
+      if (err) {
+        console.error("Login error:", err);
+        return res.status(500).json({ message: "Login failed" });
+      }
+      
+      if (!user) {
+        return res.status(401).json({ message: info?.message || "Invalid credentials" });
+      }
+
+      req.login(user, (loginErr) => {
+        if (loginErr) {
+          console.error("Session creation error:", loginErr);
+          return res.status(500).json({ message: "Login failed" });
+        }
+
+        const { password: _, ...userWithoutPassword } = user as User;
+        res.json({
+          message: "Login successful",
+          user: userWithoutPassword,
+        });
+      });
+    })(req, res, next);
+  });
+
+  app.post("/api/auth/logout", (req, res) => {
+    req.logout((err) => {
+      if (err) {
+        console.error("Logout error:", err);
+        return res.status(500).json({ message: "Logout failed" });
+      }
+      res.json({ message: "Logout successful" });
+    });
+  });
+
+  app.get("/api/auth/me", requireAuth, (req, res) => {
+    const { password: _, ...userWithoutPassword } = req.user as User;
+    res.json({ user: userWithoutPassword });
   });
 
   app.post("/api/contact", async (req, res) => {

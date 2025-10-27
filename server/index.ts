@@ -1,9 +1,14 @@
 import express, { type Request, Response, NextFunction } from "express";
+import session from "express-session";
+import createPgSimple from "connect-pg-simple";
+import { Pool } from "pg";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
 import { storage } from "./storage";
+import passport from "./auth";
 
 const app = express();
+const PgStore = createPgSimple(session);
 
 declare module 'http' {
   interface IncomingMessage {
@@ -16,6 +21,31 @@ app.use(express.json({
   }
 }));
 app.use(express.urlencoded({ extended: false }));
+
+// Session configuration
+const sessionStore = new PgStore({
+  pool: new Pool({ connectionString: process.env.DATABASE_URL }),
+  tableName: "session",
+  createTableIfMissing: true,
+});
+
+app.use(
+  session({
+    store: sessionStore,
+    secret: process.env.SESSION_SECRET || "bammhbase-secret-key-change-in-production",
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+      secure: process.env.NODE_ENV === "production",
+      httpOnly: true,
+      maxAge: 1000 * 60 * 60 * 24 * 7, // 7 days
+    },
+  })
+);
+
+// Initialize Passport
+app.use(passport.initialize());
+app.use(passport.session());
 
 app.use((req, res, next) => {
   const start = Date.now();

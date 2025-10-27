@@ -1,14 +1,24 @@
-import { Search, ShoppingCart, Menu, Phone } from "lucide-react";
+import { Search, ShoppingCart, Menu, Phone, User, LogOut } from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { useState } from "react";
 import { trackEvent } from "@/lib/analytics";
+import { useAuth } from "@/hooks/use-auth";
 
 export function Header() {
-  const [location] = useLocation();
+  const [location, setLocation] = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { user, isAuthenticated, logout } = useAuth();
   
   const handleWhatsAppClick = () => {
     trackEvent('whatsapp_click', 'engagement', 'header_whatsapp');
@@ -67,6 +77,39 @@ export function Header() {
                     </span>
                   </Button>
                 </Link>
+                {isAuthenticated ? (
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button variant="ghost" size="icon" data-testid="button-user-menu">
+                        <User className="w-5 h-5" />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end">
+                      <DropdownMenuLabel>{user?.name}</DropdownMenuLabel>
+                      <DropdownMenuLabel className="font-normal text-sm text-muted-foreground">
+                        {user?.email}
+                      </DropdownMenuLabel>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem onClick={logout} data-testid="button-logout">
+                        <LogOut className="w-4 h-4 mr-2" />
+                        Logout
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                ) : (
+                  <>
+                    <Link href="/login">
+                      <Button variant="ghost" data-testid="button-login-desktop">
+                        Login
+                      </Button>
+                    </Link>
+                    <Link href="/register">
+                      <Button data-testid="button-register-desktop">
+                        Sign Up
+                      </Button>
+                    </Link>
+                  </>
+                )}
               </div>
             </div>
 
@@ -129,6 +172,30 @@ export function Header() {
                   </span>
                 </Button>
               </Link>
+              {isAuthenticated ? (
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" size="icon" data-testid="button-user-menu-mobile">
+                      <User className="w-5 h-5" />
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end">
+                    <DropdownMenuLabel>{user?.name}</DropdownMenuLabel>
+                    <DropdownMenuLabel className="font-normal text-sm text-muted-foreground">
+                      {user?.email}
+                    </DropdownMenuLabel>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem onClick={logout} data-testid="button-logout-mobile">
+                      <LogOut className="w-4 h-4 mr-2" />
+                      Logout
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              ) : (
+                <Button variant="ghost" size="icon" onClick={() => setLocation('/login')} data-testid="button-login-mobile">
+                  <User className="w-5 h-5" />
+                </Button>
+              )}
             </div>
           </div>
 
