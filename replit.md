@@ -56,7 +56,12 @@ Preferred communication style: Simple, everyday language.
 - Mobile-first responsive design (breakpoints: mobile → md → lg)
 - Typography: Inter (body text) + Poppins (headings) from Google Fonts
 - Spacing system: Tailwind units (2, 4, 6, 8, 12, 16, 20, 24)
-- Brand colors: Yellow (#F7D002) and Black (#0A0A0A)
+- Brand colors: Blue theme
+  - Primary Blue: #1A73E8 (HSL: 217 82% 51%) - Buttons, links, main brand elements
+  - White: #FFFFFF - Backgrounds, primary text on blue
+  - Accent Grey/Charcoal: #4A4A4A - Secondary text, borders
+  - Secondary Blue (Light): #E8F0FE (HSL: 218 91% 95%) - Subtle backgrounds, hover states
+  - Optional Accent: #FFD54F (HSL: 46 100% 65%) - Call-to-action highlights
 
 **State Management**:
 - TanStack Query (React Query) for server state management
