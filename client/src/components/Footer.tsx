@@ -13,7 +13,7 @@ export function Footer() {
             <img
               src="/logo-main.png"
               alt="Bammhbase.co.za Logo"
-              className="h-16 mb-4"
+              className="h-32 mb-4"
             />
             <p className="text-sm text-muted-foreground mb-4">
               South Africa's trusted online marketplace supporting small

@@ -54,7 +54,7 @@ export function Header() {
                   <img
                     src="/logo-main.png"
                     alt="Bammhbase.co.za Logo"
-                    className="h-16"
+                    className="h-24"
                   />
                 </a>
               </Link>
